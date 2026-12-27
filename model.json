@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "model_type": "StandardScaler + LogisticRegression",
+  "features": [
+    "Lifetime",
+    "Month_to_end_contract",
+    "Avg_class_frequency_total",
+    "Avg_class_frequency_current_month"
+  ],
+  "feature_labels": [
+    "Сколько месяцев клиент ходит в клуб",
+    "Месяцев до окончания абонемента",
+    "Посещений в неделю за всё время",
+    "Посещений в неделю за последний месяц"
+  ],
+  "classes": [
+    0,
+    1
+  ],
+  "class_labels": [
+    "Останется",
+    "Уйдёт"
+  ],
+  "mean": [
+    3.7646875,
+    4.2478125,
+    1.881447098740935,
+    1.7687808319362903
+  ],
+  "scale": [
+    3.7783019370272615,
+    4.179581493982762,
+    0.9727654001769085,
+    1.0543006815508413
+  ],
+  "coefficients": [
+    [
+      -3.825527066069532,
+      -1.351104723476069,
+      3.7719652918907145,
+      -4.856872143882552
+    ]
+  ],
+  "intercept": [
+    -3.3908163520893457
+  ],
+  "feature_ranges": [
+    {
+      "min": 0,
+      "max": 31.0
+    },
+    {
+      "min": 1,
+      "max": 12.0
+    },
+    {
+      "min": 0,
+      "max": 6.0
+    },
+    {
+      "min": 0,
+      "max": 6.1
+    }
+  ],
+  "dataset": {
+    "name": "Отток клиентов фитнес-центра",
+    "file": "gym_churn.csv",
+    "sha256": "8b6c2c47f178901fdbc7116d65b593ac392c21514dde4ce7e83e788cbd7bc7b6",
+    "rows": 4000,
+    "target": "Churn",
+    "class_counts": {
+      "0": 2939,
+      "1": 1061
+    }
+  },
+  "training": {
+    "sklearn_version": "1.8.0",
+    "random_state": 42,
+    "train_rows": 3200,
+    "test_rows": 800,
+    "test_size": 0.2,
+    "stratified_split": true,
+    "cv_folds": 5,
+    "c_candidates": [
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "selected_c": 100.0,
+    "cv_accuracy": 0.9103125000000001,
+    "cv_accuracy_std": 0.013785465625070478,
+    "test_accuracy": 0.9125,
+    "test_macro_f1": 0.8852223816355811,
+    "test_recall": 0.8018867924528302,
+    "test_confusion_matrix": [
+      [
+        560,
+        28
+      ],
+      [
+        42,
+        170
+      ]
+    ],
+    "test_used_for_tuning": false,
+    "refit_on_all_data": false
+  }
+}
